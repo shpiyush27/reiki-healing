@@ -1245,6 +1245,15 @@
       flex-shrink: 0;
     }
 
+    .grandmaster-portrait {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      object-fit: cover;
+    }
     /* Responsive adjustments */
     @media (max-width: 980px) {
       .hero-grid {
@@ -1308,7 +1317,7 @@
         <div>
           <h1 class="title">Sacred Reiki <em>Attunements</em> for Healing, Growth &amp; Inner Peace</h1>
           <p class="hero-lede">
-            Guided by <strong>Reiki Grandmaster Pushpa Sharma & Sanjay Sharma</strong> with <strong>30 years of Reiki experience</strong>, embark on an authentic attunement journey from Level 1 foundation to Master Teacher 3B and Grandmaster Levels 5–22.
+            Guided by <strong>Reiki Grandmaster's Pushpa Sharma & Sanjay Sharma</strong> with <strong>30 years of Reiki experience</strong>, embark on an authentic attunement journey from Level 1 foundation to Master Teacher 3B and Grandmaster Levels 5–22.
           </p>
           <div class="hero-actions">
             <a href="#course-selector-card" class="btn-primary">
@@ -1324,23 +1333,16 @@
 
         <div class="grandmaster-crest">
           <div class="crest-svg-wrap">
-            <svg viewBox="0 0 260 220" role="img" aria-label="Sacred Reiki Sanctuary Emblem with Kanji and Lotus Geometry">
-              <!-- Outer courtyard arch -->
-              <path d="M30 205 L30 98 A100 100 0 0 1 230 98 L230 205 Z" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
-              <path d="M44 195 L44 100 A86 86 0 0 1 216 100 L216 195 Z" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
-              <!-- Radiant solar halo -->
-              <circle cx="130" cy="105" r="56" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="3 4"/>
-              <circle cx="130" cy="105" r="40" fill="none" stroke="var(--secondary)" stroke-width="1"/>
-              <!-- Lotus petals -->
-              <path d="M130 52 C144 74 144 95 130 108 C116 95 116 74 130 52 Z" fill="var(--primary)" opacity="0.16"/>
-              <path d="M130 108 C154 90 174 92 182 108 C164 118 145 118 130 108 Z" fill="var(--tertiary)" opacity="0.18"/>
-              <path d="M130 108 C106 90 86 92 78 108 C96 118 115 118 130 108 Z" fill="var(--tertiary)" opacity="0.18"/>
-              <!-- Reiki Kanji representation -->
-              <text x="130" y="114" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="32" font-weight="600" fill="var(--on-surface)">霊気</text>
-              <text x="130" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="2.4" fill="var(--secondary)">30 YEARS LINEAGE</text>
-              <line x1="72" y1="168" x2="188" y2="168" stroke="var(--outline-variant)" stroke-width="1"/>
-              <text x="130" y="185" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-style="italic" fill="var(--primary)">Pushpa Sharma & Sanjay Sharma</text>
-            </svg>
+              <img
+                  src="assets/reiki-grandmasters.png"
+                  alt="Reiki Healing Grandmasters"
+                  class="grandmaster-portrait"/>
+              <h3 class="crest-caption">
+                  Your Reiki Healing Guides with >30 YEARS LINEAGE
+              </h3>
+              <p class="crest-sub">
+                  Guiding you towards balance, harmony and inner peace
+              </p>
           </div>
           <p class="crest-caption">Grandmaster Pushpa Sharma & Sanjay Sharma</p>
           <p class="crest-sub">Traditional Lineage · Levels 1 to 22 &amp; Master Teacher Attunements</p>
