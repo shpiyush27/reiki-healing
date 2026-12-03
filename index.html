@@ -386,13 +386,23 @@
   }
 
   function scrollToPaymentQr() {
-    const paymentBox = document.getElementById('payment-box');
-    const qrImage = document.getElementById('payment-qr');
-    paymentBox.classList.add('visible');
-    // Scroll to the actual scanner image, not merely the payment card.
-    window.setTimeout(() => {
-      qrImage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 80);
+      const paymentBox = document.getElementById('payment-box');
+      const qrImage = document.getElementById('payment-qr');
+      if (!paymentBox || !qrImage) return;
+      // Make payment section visible
+      paymentBox.classList.add('visible');
+      // Wait until the browser updates the layout
+      requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+              const rect = qrImage.getBoundingClientRect();
+              // Position scanner near the top of the viewport
+              const targetY = window.scrollY + rect.top - 100;
+              window.scrollTo({
+                  top: targetY,
+                  behavior: 'smooth'
+              });
+          });
+      });
   }
 
   function selectCourse(id, shouldScrollToQr = false) {
