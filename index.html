@@ -1925,15 +1925,18 @@
     }
 
     function handleProceedToPayment() {
-      const destBox = document.getElementById(`checkout-destination-box`);
-      if (destBox) destBox.classList.add(`is-visible`);
-      scrollToWhatsappCommunity();
+      const course = COURSES.find(c => c.id === selectedCourseId) || COURSES[0];
+      // Open the selected course's Razorpay payment page directly
+      window.open(course.url, '_blank', 'noopener,noreferrer');
     }
 
     function revealWhatsappDetails() {
-      const waBox = document.getElementById(`whatsapp-direct-box`);
-      if (waBox) waBox.classList.add(`is-visible`);
-      highlightWhatsappSection();
+      const course = COURSES.find(c => c.id === selectedCourseId) || COURSES[0];
+      const message =
+        `Namaste Pushpa Ji, I am interested in ${course.name} (${course.priceLabel}). Please share the batch details and enrollment instructions.`;
+      const whatsappUrl =
+        `https://wa.me/919801490686?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
 
     function selectEnergyAspect(aspectKey, clickedBtn) {
