@@ -55,7 +55,9 @@
     .metric-note{font-size:.8rem;color:var(--green);font-weight:600}
     .split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,.92fr);gap:30px;align-items:start;margin-top:48px}
     .content{display:flex;flex-direction:column;gap:48px;min-width:0}
-    .sticky{position:sticky;top:18px}
+    /* Keep the payment panel in normal document flow */
+    .sticky {position: static;align-self: start;}
+    #payment-qr {display: block;width: min(100%, 390px);max-height: 560px;object-fit: contain;margin: 16px auto;scroll-margin-top: 25px;}
     .section{scroll-margin-top:20px}
     h2{font-size:clamp(2rem,4vw,3rem);font-weight:600;margin:4px 0 12px}
     .intro{color:var(--muted);max-width:70ch}
@@ -320,6 +322,7 @@
   ];
 
   let selectedCourseId = 'level-1';
+  let scrollAfterQrLoad = false;
   const money = amount => '₹' + amount.toLocaleString('en-IN');
   const selectedCourse = () => COURSES.find(c => c.id === selectedCourseId) || COURSES[0];
 
@@ -341,27 +344,45 @@
       </article>`).join('');
   }
 
-  function setQrImage(amount) {
-    const img = document.getElementById('payment-qr');
-    const error = document.getElementById('qr-error');
-    const extensions = ['png','jpg','jpeg','webp'];
-    let index = 0;
-    error.classList.remove('visible');
-    img.style.display = 'block';
-    img.onerror = () => {
-      index += 1;
-      if (index < extensions.length) {
-        img.src = `assets/${amount}.${extensions[index]}`;
-      } else {
-        img.style.display = 'none';
-        error.classList.add('visible');
-      }
-    };
-    img.onload = () => {
-      img.style.display = 'block';
+    function setQrImage(amount) {
+      const img = document.getElementById('payment-qr');
+      const error = document.getElementById('qr-error');
+    
+      const extensions = ['png', 'jpg', 'jpeg', 'webp'];
+      let index = 0;
+    
       error.classList.remove('visible');
-    };
-    img.src = `assets/${amount}.${extensions[index]}`;
+      img.style.display = 'block';
+    
+      img.onload = () => {
+        img.style.display = 'block';
+        error.classList.remove('visible');
+    
+        // Scroll only after the correct QR image has loaded.
+        if (scrollAfterQrLoad) {
+          scrollAfterQrLoad = false;
+          scrollElementIntoView(img);
+        }
+      };
+    
+      img.onerror = () => {
+        index++;
+    
+        if (index < extensions.length) {
+          img.src = `assets/${amount}.${extensions[index]}`;
+        } else {
+          img.style.display = 'none';
+          error.classList.add('visible');
+    
+          // If no QR image exists, show the error message instead.
+          if (scrollAfterQrLoad) {
+            scrollAfterQrLoad = false;
+            scrollElementIntoView(error);
+          }
+        }
+      };
+    
+      img.src = `assets/${amount}.${extensions[index]}`;
   }
 
   function updateSelectedDisplay() {
@@ -385,25 +406,37 @@
     setQrImage(course.amount);
   }
 
-  function scrollToPaymentQr() {
-      const paymentBox = document.getElementById('payment-box');
-      const qrImage = document.getElementById('payment-qr');
-      if (!paymentBox || !qrImage) return;
-      // Make payment section visible
-      paymentBox.classList.add('visible');
-      // Wait until the browser updates the layout
-      requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-              const rect = qrImage.getBoundingClientRect();
-              // Position scanner near the top of the viewport
-              const targetY = window.scrollY + rect.top - 100;
-              window.scrollTo({
-                  top: targetY,
-                  behavior: 'smooth'
-              });
-          });
+  function scrollElementIntoView(element) {
+  if (!element) return;
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const targetY =
+        element.getBoundingClientRect().top + window.scrollY - 25;
+
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: 'smooth'
       });
+    });
+  });
+}
+
+function scrollToPaymentQr() {
+  const paymentBox = document.getElementById('payment-box');
+  const qrImage = document.getElementById('payment-qr');
+
+  if (!paymentBox || !qrImage) return;
+
+  paymentBox.classList.add('visible');
+  scrollAfterQrLoad = true;
+
+  // If the current QR image is already loaded, scroll immediately.
+  if (qrImage.complete && qrImage.naturalWidth > 0) {
+    scrollAfterQrLoad = false;
+    scrollElementIntoView(qrImage);
   }
+}
 
   function selectCourse(id, shouldScrollToQr = false) {
     if (!COURSES.some(c => c.id === id)) return;
