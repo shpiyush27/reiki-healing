@@ -1,263 +1,1982 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reiki Healing & Spiritual Wellness</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Pushpa Sharma — Reiki Grandmaster | Attunement Courses (Levels 1–22)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+      /* Page and surfaces — Terracotta palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
 
-body{
-    font-family: 'Segoe UI', sans-serif;
-    background:#faf8ff;
-    color:#333;
-    line-height:1.6;
-}
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
 
-.hero{
-    min-height:100vh;
-    background:linear-gradient(
-        rgba(55,20,85,.75),
-        rgba(25,10,50,.8)
-    ),
-    url("https://images.unsplash.com/photo-1518562180175-34a163b1a9a6?auto=format&fit=crop&w=1400&q=80");
-    background-size:cover;
-    background-position:center;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    color:#fff;
-    padding:40px;
-}
+      /* Borders & hairlines */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --button-secondary-border: #c4b29e;
 
-.hero-content{
-    max-width:800px;
-}
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9a3b1a;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-soft: #f4ead6;
+      --tertiary: #1d6356;
+      --tertiary-hover: #13473d;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
 
-.hero h1{
-    font-size:3rem;
-    margin-bottom:20px;
-}
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
 
-.hero p{
-    font-size:1.25rem;
-    margin-bottom:30px;
-}
+      /* Data / artwork series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
 
-.btn{
-    display:inline-block;
-    padding:16px 35px;
-    border-radius:50px;
-    background:#f4c95d;
-    color:#222;
-    text-decoration:none;
-    font-weight:bold;
-    font-size:18px;
-    transition:0.3s;
-}
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-.btn:hover{
-    transform:translateY(-3px);
-}
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.125rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
 
-.section{
-    max-width:1100px;
-    margin:auto;
-    padding:80px 20px;
-}
+      /* Radii */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
 
-.section h2{
-    text-align:center;
-    color:#5e2b97;
-    margin-bottom:40px;
-}
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--data-3), var(--outline-variant));
 
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
 
-.card{
-    background:white;
-    padding:30px;
-    border-radius:20px;
-    box-shadow:0 4px 15px rgba(0,0,0,.08);
-}
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
 
-.price-box{
-    background:#5e2b97;
-    color:white;
-    text-align:center;
-    border-radius:20px;
-    padding:40px;
-}
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
 
-.price{
-    font-size:3rem;
-    margin:20px 0;
-}
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
 
-.testimonial{
-    background:white;
-    padding:25px;
-    border-left:5px solid #5e2b97;
-    margin-bottom:20px;
-    border-radius:10px;
-}
+    /* Shell container */
+    .page-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    }
 
-.footer{
-    background:#250d42;
-    color:white;
-    padding:30px;
-    text-align:center;
-}
+    /* Top Masthead / Hero */
+    .hero-masthead {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--warm-hairline);
+    }
 
-.whatsapp{
-    position:fixed;
-    right:20px;
-    bottom:20px;
-    background:#25D366;
-    color:white;
-    padding:15px 22px;
-    border-radius:50px;
-    text-decoration:none;
-    font-weight:bold;
-}
-</style>
+    .kicker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .kicker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .badge-emerald:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg);
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-full);
+      padding: 0.875rem 1.75rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--soft-shadow);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background-color: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--button-secondary-border);
+      border-radius: var(--rounded-full);
+      padding: 0.875rem 1.5rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .btn-emerald {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border: 1px solid var(--tertiary);
+      border-radius: var(--rounded-full);
+      padding: 0.875rem 1.75rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--soft-shadow);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .btn-emerald:hover {
+      background-color: var(--tertiary-hover);
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-1px);
+    }
+
+    /* Master Portrait / Seal Emblem Card in Hero */
+    .grandmaster-crest {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      text-align: center;
+    }
+
+    .crest-svg-wrap {
+      max-width: 280px;
+      margin: 0 auto var(--space-md);
+    }
+
+    .crest-caption {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .crest-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Brass Diamond Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-xl);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* 4-column Arch Key Metrics Row */
+    .arch-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .arch-note {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* MAIN SPLIT LAYOUT: Scrolling Left Narrative + Sticky Right Payment Card */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.92fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-2xl);
+    }
+
+    .narrative-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+      min-width: 0;
+    }
+
+    .sticky-payment-column {
+      position: sticky;
+      top: var(--space-lg);
+      min-width: 0;
+    }
+
+    /* Section typography */
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* Illustrative Reiki Artwork Panel */
+    .artwork-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .artwork-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .artwork-canvas {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .artwork-canvas svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    .energy-aspect-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .energy-aspect-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .energy-aspect-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .energy-aspect-btn.is-active {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .energy-aspect-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .energy-aspect-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* SVG Aura Layer Transitions */
+    .svg-layer {
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+      transform-origin: center;
+    }
+    .svg-layer.is-dimmed {
+      opacity: 0.35;
+    }
+    .svg-layer.is-highlighted {
+      opacity: 1;
+    }
+
+    /* Five Reiki Principles (Gokai) Visual Rendering */
+    .principles-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .principle-arch {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .principle-arch:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .principle-arch.is-active {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary), var(--soft-shadow-raised);
+    }
+
+    .principle-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .principle-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .principle-japanese {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .principle-detail-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .principle-detail-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .principle-detail-quote {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-style: italic;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .principle-detail-text {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Course Pathway Explorer on Left Column */
+    .course-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .course-detail-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .course-detail-card.is-selected {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary), var(--soft-shadow-raised);
+    }
+
+    .course-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .course-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .course-tag.is-combo {
+      background: var(--secondary-soft);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .course-card-price {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .course-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .course-card-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .course-select-trigger {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--button-secondary-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .course-select-trigger:hover {
+      background: var(--surface-container);
+    }
+
+    .course-detail-card.is-selected .course-select-trigger {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Why Learn Reiki Section */
+    .sacred-quote-block {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-lg) var(--space-xl);
+      margin: 0 0 var(--space-xl);
+    }
+
+    .sacred-quote-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .sacred-quote-attr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      margin: 0;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .benefit-item {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .benefit-index {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--primary);
+      min-width: 1.5rem;
+      padding-top: 2px;
+    }
+
+    .benefit-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    /* WhatsApp Community & Post-Payment Onboarding Section */
+    .whatsapp-section {
+      background: var(--tertiary-container);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      scroll-margin-top: var(--space-lg);
+      transition: box-shadow var(--dur-long) var(--ease-out);
+    }
+
+    .whatsapp-section.is-highlighted {
+      box-shadow: 0 0 0 2px var(--tertiary), var(--soft-shadow-raised);
+    }
+
+    .whatsapp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .whatsapp-number-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--background);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .post-payment-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .step-tile {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+    }
+
+    .step-tile-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-tile-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .step-tile-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .whatsapp-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .whatsapp-selected-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .whatsapp-selected-note strong {
+      color: var(--primary);
+    }
+
+    /* STICKY RIGHT PAYMENT CARD / COURSE SELECTOR */
+    .payment-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .payment-card-header {
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .payment-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .filter-pill {
+      flex: 1;
+      min-height: 36px;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-container);
+    }
+
+    .filter-pill.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    .selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      max-height: 390px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .course-option {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: 0.75rem 0.9rem;
+      min-height: 48px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .course-option:hover {
+      background: var(--surface-container);
+    }
+
+    .course-option.is-selected {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary), 0 0 0 1px var(--primary-border);
+    }
+
+    .course-option.is-hidden {
+      display: none;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .option-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .course-option.is-selected .option-radio {
+      border-color: var(--primary);
+    }
+
+    .option-radio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .course-option.is-selected .option-radio-dot {
+      opacity: 1;
+    }
+
+    .option-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .option-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .option-price {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-well {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .summary-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .summary-amount {
+      font-family: var(--font-headline);
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-course-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .pay-now-btn {
+      width: 100%;
+      font-size: 1rem;
+      padding: 1rem 1.5rem;
+      min-height: 52px;
+    }
+
+    .payment-trust-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    .checkout-destination-box {
+      margin-top: var(--space-md);
+      background: var(--tertiary-container);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+    }
+
+    .checkout-destination-box.is-visible {
+      display: block;
+    }
+
+    .checkout-dest-kicker {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-tertiary-container);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .checkout-dest-url {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      word-break: break-all;
+      user-select: all;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .checkout-dest-note {
+      font-size: 0.8125rem;
+      color: var(--on-tertiary-container);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .whatsapp-direct-box {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+    }
+
+    .whatsapp-direct-box.is-visible {
+      display: block;
+    }
+
+    .whatsapp-kicker-emerald {
+      color: var(--tertiary);
+    }
+
+    .whatsapp-intro-emerald {
+      color: var(--on-tertiary-container);
+    }
+
+    .whatsapp-heading-tight {
+      margin-bottom: var(--space-xs);
+    }
+
+    .batch-jump-box {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+
+    .batch-jump-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      color: var(--tertiary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+
+    .batch-jump-link:hover {
+      background: var(--tertiary-container);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .icon-sm {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .arch-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+      .sticky-payment-column {
+        position: static;
+        order: -1;
+      }
+      .artwork-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .arch-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .principles-band,
+      .whatsapp-section,
+      .payment-card,
+      .artwork-panel {
+        padding: var(--space-md);
+      }
+      .sacred-quote-block {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="page-shell">
+    <!-- MASTHEAD / HERO -->
+    <header class="hero-masthead">
+      <div class="kicker-bar">
+        <span class="kicker-label">Pushpa Sharma · Reiki Grandmaster</span>
+        <a href="#whatsapp-community" class="badge-emerald">
+          <i data-lucide="message-circle" class="icon-sm" aria-hidden="true"></i>
+          <span>WhatsApp Sangha · +91 9801490686</span>
+        </a>
+      </div>
 
-<section class="hero">
-<div class="hero-content">
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">Sacred Reiki <em>Attunements</em> for Healing, Growth &amp; Inner Peace</h1>
+          <p class="hero-lede">
+            Guided by <strong>Reiki Grandmaster Pushpa Sharma</strong> with <strong>30 years of Reiki experience</strong>, embark on an authentic attunement journey from Level 1 foundation to Master Teacher 3B and Grandmaster Levels 5–22.
+          </p>
+          <div class="hero-actions">
+            <a href="#course-selector-card" class="btn-primary">
+              <span>Choose Your Attunement Level</span>
+              <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i>
+            </a>
+            <a href="#whatsapp-community" class="btn-secondary">
+              <i data-lucide="users" class="icon-sm" aria-hidden="true"></i>
+              <span>Join WhatsApp Community</span>
+            </a>
+          </div>
+        </div>
 
-<h1>Transform Your Life Through Reiki Healing</h1>
+        <div class="grandmaster-crest">
+          <div class="crest-svg-wrap">
+            <svg viewBox="0 0 260 220" role="img" aria-label="Sacred Reiki Sanctuary Emblem with Kanji and Lotus Geometry">
+              <!-- Outer courtyard arch -->
+              <path d="M30 205 L30 98 A100 100 0 0 1 230 98 L230 205 Z" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <path d="M44 195 L44 100 A86 86 0 0 1 216 100 L216 195 Z" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Radiant solar halo -->
+              <circle cx="130" cy="105" r="56" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="3 4"/>
+              <circle cx="130" cy="105" r="40" fill="none" stroke="var(--secondary)" stroke-width="1"/>
+              <!-- Lotus petals -->
+              <path d="M130 52 C144 74 144 95 130 108 C116 95 116 74 130 52 Z" fill="var(--primary)" opacity="0.16"/>
+              <path d="M130 108 C154 90 174 92 182 108 C164 118 145 118 130 108 Z" fill="var(--tertiary)" opacity="0.18"/>
+              <path d="M130 108 C106 90 86 92 78 108 C96 118 115 118 130 108 Z" fill="var(--tertiary)" opacity="0.18"/>
+              <!-- Reiki Kanji representation -->
+              <text x="130" y="114" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="32" font-weight="600" fill="var(--on-surface)">霊気</text>
+              <text x="130" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="2.4" fill="var(--secondary)">30 YEARS LINEAGE</text>
+              <line x1="72" y1="168" x2="188" y2="168" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="130" y="185" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-style="italic" fill="var(--primary)">Pushpa Sharma</text>
+            </svg>
+          </div>
+          <p class="crest-caption">Grandmaster Pushpa Sharma</p>
+          <p class="crest-sub">Traditional Lineage · Levels 1 to 22 &amp; Master Teacher Attunements</p>
+        </div>
+      </div>
 
-<p>
-Release stress, anxiety, emotional blocks and overthinking.
-Reconnect with inner peace, clarity and spiritual growth.
-</p>
+      <div class="ornament-rule">◆ Sacred Lineage &amp; Attunement Path ◆</div>
 
-<a class="btn"
-href="YOUR_RAZORPAY_LINK"
-target="_blank">
-✨ Reserve Your Session
-</a>
+      <div class="arch-row">
+        <div class="arch-card is-featured">
+          <div class="arch-kicker">Experience</div>
+          <div class="arch-value">30 Years</div>
+          <div class="arch-note">Dedicated Reiki Mastery</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-kicker">Curriculum</div>
+          <div class="arch-value">Levels 1–22</div>
+          <div class="arch-note">Practitioner to Grandmaster</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-kicker">Certification</div>
+          <div class="arch-value">Master 3B</div>
+          <div class="arch-note">Teach &amp; Attune Others</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-kicker">Community</div>
+          <div class="arch-value">WhatsApp</div>
+          <div class="arch-note">Guided Batch Support</div>
+        </div>
+      </div>
+    </header>
 
-</div>
-</section>
+    <!-- MAIN SPLIT WORKSPACE -->
+    <div class="split-layout">
+      <!-- LEFT SCROLLING NARRATIVE -->
+      <main class="narrative-column">
 
-<section class="section">
+        <!-- 1. ILLUSTRATIVE REIKI ARTWORK -->
+        <section id="reiki-artwork" class="reveal-section">
+          <p class="section-kicker">Illustrative Energy Anatomy</p>
+          <h2 class="section-heading">How Universal Life Force <em>Flows</em> Through Attunement</h2>
+          <p class="section-intro">
+            Reiki attunement opens and aligns your natural energy pathways so you can channel gentle, restorative life force for yourself and your loved ones. Select any energy aspect below to inspect its role in Pushpa Sharma’s teachings.
+          </p>
 
-<h2>🌿 About Your Guide</h2>
+          <div class="artwork-panel">
+            <div class="artwork-split">
+              <div class="artwork-canvas">
+                <svg viewBox="0 0 320 380" role="img" aria-label="Illustrative Reiki Energy Channels, Chakra Alignment, and Healing Hands">
+                  <!-- Soft ambient mandala rings -->
+                  <g id="svg-layer-universal" class="svg-layer is-highlighted">
+                    <circle cx="160" cy="175" r="134" fill="none" stroke="var(--outline-variant)" stroke-width="1.2" stroke-dasharray="4 5"/>
+                    <circle cx="160" cy="175" r="106" fill="var(--primary-container)" opacity="0.55"/>
+                    <circle cx="160" cy="175" r="78" fill="none" stroke="var(--secondary)" stroke-width="1" opacity="0.7"/>
+                    <!-- Crown descent rays -->
+                    <line x1="160" y1="14" x2="160" y2="54" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="128" y1="24" x2="144" y2="56" stroke="var(--secondary)" stroke-width="1.4" stroke-linecap="round"/>
+                    <line x1="192" y1="24" x2="176" y2="56" stroke="var(--secondary)" stroke-width="1.4" stroke-linecap="round"/>
+                  </g>
 
-<div class="card">
-<p>
-Reiki Grandmaster and Spiritual Mentor helping individuals
-achieve emotional healing, energetic balance and deeper spiritual awareness.
-Through Reiki, meditation and intuitive guidance,
-clients experience profound transformation and inner peace.
-</p>
-</div>
+                  <!-- Meditating Silhouette & Central Meridian -->
+                  <g id="svg-layer-chakras" class="svg-layer">
+                    <!-- Meditative figure -->
+                    <circle cx="160" cy="86" r="22" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.6"/>
+                    <path d="M112 184 C114 134 132 114 160 114 C188 114 206 134 208 184 L236 238 C242 250 232 264 218 264 L102 264 C88 264 78 250 84 238 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.6"/>
+                    <!-- Central Sushumna channel -->
+                    <line x1="160" y1="68" x2="160" y2="255" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="2 3"/>
+                    <!-- Seven aligned chakra nodes -->
+                    <circle cx="160" cy="70" r="6" fill="var(--secondary)"/>
+                    <circle cx="160" cy="92" r="5.5" fill="var(--tertiary)"/>
+                    <circle cx="160" cy="120" r="6" fill="var(--data-2)"/>
+                    <circle cx="160" cy="154" r="8" fill="var(--primary)"/>
+                    <circle cx="160" cy="188" r="6.5" fill="var(--secondary)"/>
+                    <circle cx="160" cy="218" r="6" fill="var(--primary)"/>
+                    <circle cx="160" cy="248" r="6.5" fill="var(--data-4)"/>
+                  </g>
 
-</section>
+                  <!-- Healing Hands & Prana Arcs -->
+                  <g id="svg-layer-hands" class="svg-layer">
+                    <path d="M104 208 C122 194 140 198 152 214" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M216 208 C198 194 180 198 168 214" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Glowing palm aura -->
+                    <circle cx="160" cy="216" r="24" fill="var(--primary)" opacity="0.14"/>
+                    <circle cx="160" cy="216" r="14" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+                    <!-- Left & Right stylized cupped hands -->
+                    <path d="M88 312 C96 294 114 286 134 294 C146 298 152 310 144 322 C132 336 104 338 88 312 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.6"/>
+                    <path d="M232 312 C224 294 206 286 186 294 C174 298 168 310 176 322 C188 336 216 338 232 312 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.6"/>
+                  </g>
 
-<section class="section">
+                  <!-- Sacred Symbol Attunement Geometry -->
+                  <g id="svg-layer-symbols" class="svg-layer">
+                    <polygon points="160,282 182,318 138,318" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+                    <circle cx="160" cy="306" r="28" fill="none" stroke="var(--secondary)" stroke-width="1.1" stroke-dasharray="3 3"/>
+                    <text x="160" y="362" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="var(--on-surface-variant)">REIKI CHANNELING FIELD</text>
+                  </g>
+                </svg>
+              </div>
 
-<h2>✨ What You Will Receive</h2>
+              <div class="energy-aspect-list" role="group" aria-label="Reiki Energy Aspects">
+                <button type="button" class="energy-aspect-btn is-active" onclick="selectEnergyAspect('universal', this)">
+                  <h3 class="energy-aspect-title">1. Universal Life Force</h3>
+                  <p class="energy-aspect-desc">Reiki connects you to inexhaustible universal prana, nourishing both giver and receiver without depleting personal energy.</p>
+                </button>
+                <button type="button" class="energy-aspect-btn" onclick="selectEnergyAspect('chakras', this)">
+                  <h3 class="energy-aspect-title">2. Four-Body Alignment</h3>
+                  <p class="energy-aspect-desc">Harmonizes the physical, emotional, mental, and spiritual bodies by clearing stagnant tension along the central meridian.</p>
+                </button>
+                <button type="button" class="energy-aspect-btn" onclick="selectEnergyAspect('hands', this)">
+                  <h3 class="energy-aspect-title">3. Gentle Palm Transmission</h3>
+                  <p class="energy-aspect-desc">Simple hand placements activate the body’s natural self-healing intelligence—safe, calming, and effortless to learn.</p>
+                </button>
+                <button type="button" class="energy-aspect-btn" onclick="selectEnergyAspect('symbols', this)">
+                  <h3 class="energy-aspect-title">4. Sacred Attunement Seals</h3>
+                  <p class="energy-aspect-desc">Through Levels 2 to 22, Pushpa Sharma transmits sacred symbols for distance healing, emotional release, and mastery.</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
 
-<div class="cards">
+        <!-- 2. VISUAL RENDERING OF THE REIKI PRINCIPLES -->
+        <section id="reiki-principles" class="principles-band reveal-section">
+          <p class="section-kicker">The Five Reiki Principles (Gokai)</p>
+          <h2 class="section-heading">Daily Pillars of <em>Mindful Living</em></h2>
+          <p class="section-intro">
+            Before placing hands in healing, Reiki begins in the heart. Explore each of the five traditional principles taught by Pushpa Sharma for inner peace and spiritual protection.
+          </p>
 
-<div class="card">
-<h3>🕊️ Stress Relief</h3>
-<p>Calm mental chatter and reduce emotional overwhelm.</p>
-</div>
+          <div class="principles-grid" role="group" aria-label="Five Reiki Principles">
+            <button type="button" class="principle-arch is-active" onclick="selectPrinciple(0, this)">
+              <span class="principle-num">Principle I</span>
+              <h3 class="principle-title">Do Not Anger</h3>
+              <span class="principle-japanese">Kyo dake wa okoru-na</span>
+            </button>
+            <button type="button" class="principle-arch" onclick="selectPrinciple(1, this)">
+              <span class="principle-num">Principle II</span>
+              <h3 class="principle-title">Do Not Worry</h3>
+              <span class="principle-japanese">Shinpai suna</span>
+            </button>
+            <button type="button" class="principle-arch" onclick="selectPrinciple(2, this)">
+              <span class="principle-num">Principle III</span>
+              <h3 class="principle-title">Be Grateful</h3>
+              <span class="principle-japanese">Kansha shite</span>
+            </button>
+            <button type="button" class="principle-arch" onclick="selectPrinciple(3, this)">
+              <span class="principle-num">Principle IV</span>
+              <h3 class="principle-title">Work Diligently</h3>
+              <span class="principle-japanese">Gyo o hageme</span>
+            </button>
+            <button type="button" class="principle-arch" onclick="selectPrinciple(4, this)">
+              <span class="principle-num">Principle V</span>
+              <h3 class="principle-title">Be Kind to All</h3>
+              <span class="principle-japanese">Hito ni shinsetsu ni</span>
+            </button>
+          </div>
 
-<div class="card">
-<h3>💜 Energy Healing</h3>
-<p>Balance chakras and cleanse stagnant energies.</p>
-</div>
+          <div class="principle-detail-box" aria-live="polite">
+            <span id="principle-detail-kicker" class="principle-detail-kicker">Just for Today · Principle I</span>
+            <p id="principle-detail-quote" class="principle-detail-quote">“Just for today, I will let go of anger.”</p>
+            <p id="principle-detail-text" class="principle-detail-text">
+              Anger clouds clarity and constricts energy flow. By pausing for three mindful breaths and placing a hand over the heart center, you soften reactive patterns and restore quiet equilibrium.
+            </p>
+          </div>
+        </section>
 
-<div class="card">
-<h3>🌟 Spiritual Growth</h3>
-<p>Reconnect with your higher self and purpose.</p>
-</div>
+        <!-- 3. ATTUNEMENT COURSES OVERVIEW -->
+        <section id="attunement-courses" class="reveal-section">
+          <p class="section-kicker">Attunement Curriculum</p>
+          <h2 class="section-heading">Courses from <em>Level 1</em> to <em>Grandmaster 22</em></h2>
+          <p class="section-intro">
+            Choose an individual attunement level or an integrated combo path. Selecting any course below updates your checkout card and opens your WhatsApp batch instructions.
+          </p>
 
-<div class="card">
-<h3>🌙 Better Sleep</h3>
-<p>Relax deeply and support natural healing processes.</p>
-</div>
+          <div id="course-cards-container" class="course-cards-grid"></div>
+        </section>
 
-</div>
+        <!-- 4. WHY LEARN REIKI? -->
+        <section id="why-learn-reiki" class="reveal-section">
+          <p class="section-kicker">Why Learn Reiki With Pushpa Sharma</p>
+          <h2 class="section-heading">Thirty Years of <em>Gentle, Transformative</em> Healing</h2>
 
-</section>
+          <blockquote class="sacred-quote-block">
+            <p class="sacred-quote-text">“Health is the greatest blessing on the Earth. So learn Reiki and heal yourself and your loved ones.”</p>
+            <p class="sacred-quote-attr">Pushpa Sharma · Reiki Grandmaster (30 Years of Experience)</p>
+          </blockquote>
 
-<section class="section">
+          <p class="section-intro">
+            With three decades of lived practice, healing sessions, and sacred attunements, Pushpa Sharma makes authentic Reiki accessible to beginners and dedicated masters alike:
+          </p>
 
-<h2>❤️ Client Experiences</h2>
+          <ul class="benefits-grid">
+            <li class="benefit-item">
+              <span class="benefit-index">1</span>
+              <p class="benefit-text">Reiki assists in the healing of the physical, emotional, mental and spiritual bodies.</p>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-index">2</span>
+              <p class="benefit-text">Reiki is a powerful yet gentle healing art that provides the receiver and giver with additional life force, boosting the body’s natural ability to heal itself.</p>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-index">3</span>
+              <p class="benefit-text">Reiki is always safe and provides spiritual nourishment and protection to the attuned person.</p>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-index">4</span>
+              <p class="benefit-text">Reiki is an effective tool to heal oneself and others including psychological, spiritual and emotional issues.</p>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-index">5</span>
+              <p class="benefit-text">Reiki evokes the higher potential for healing and self-empowerment.</p>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-index">6</span>
+              <p class="benefit-text">Reiki can be learnt by anyone regardless of previous experience, education or healing ability.</p>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-index">7</span>
+              <p class="benefit-text">Reiki training is simple and easy to learn and requires little effort to achieve positive results.</p>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-index">8</span>
+              <p class="benefit-text">Reiki is a simple tool to reduce stress and enhance inner peace.</p>
+            </li>
+          </ul>
+        </section>
 
-<div class="testimonial">
-"My anxiety reduced significantly after the session.
-I felt lighter and calmer."
-</div>
+        <!-- 5. WHATSAPP COMMUNITY & POST-PAYMENT ONBOARDING -->
+        <section id="whatsapp-community" class="whatsapp-section reveal-section">
+          <div class="whatsapp-header">
+            <div>
+              <p class="section-kicker whatsapp-kicker-emerald">Post-Payment Batch Onboarding &amp; Sangha</p>
+              <h2 class="section-heading whatsapp-heading-tight">Join Pushpa Sharma’s <em>WhatsApp</em> Community</h2>
+            </div>
+            <div class="whatsapp-number-pill">
+              <i data-lucide="phone" class="icon-sm" aria-hidden="true"></i>
+              <span>+91 9801490686</span>
+            </div>
+          </div>
 
-<div class="testimonial">
-"A beautiful healing experience. Deep peace and clarity."
-</div>
+          <p class="section-intro whatsapp-intro-emerald">
+            Whether you are preparing to enroll or have just completed your Razorpay payment, join our dedicated WhatsApp batch group at <strong>+91 9801490686</strong> for live attunement timings, manuals, and ongoing guidance from Pushpa Sharma.
+          </p>
 
-<div class="testimonial">
-"Helped me release emotional baggage that I had carried for years."
-</div>
+          <div class="post-payment-steps">
+            <div class="step-tile">
+              <div class="step-tile-num">Step 01 · Checkout</div>
+              <h3 class="step-tile-title">Complete Razorpay Payment</h3>
+              <p class="step-tile-desc">Razorpay securely collects your contact details and processes your chosen attunement fee directly.</p>
+            </div>
+            <div class="step-tile">
+              <div class="step-tile-num">Step 02 · Confirmation</div>
+              <h3 class="step-tile-title">Save Payment Receipt</h3>
+              <p class="step-tile-desc">Keep a screenshot or receipt ID of your successful Razorpay transaction for instant verification.</p>
+            </div>
+            <div class="step-tile">
+              <div class="step-tile-num">Step 03 · Batch Group</div>
+              <h3 class="step-tile-title">Join WhatsApp Batch</h3>
+              <p class="step-tile-desc">Message <strong>+91 9801490686</strong> with your receipt to enter your official Reiki attunement batch group.</p>
+            </div>
+          </div>
 
-</section>
+          <div class="whatsapp-cta-row">
+            <div class="whatsapp-selected-note">
+              Selected Path: <strong id="whatsapp-course-label">Reiki Level 1 (Rs 999)</strong>
+              <br>
+              <span>Direct WhatsApp Helpline &amp; Batch Group: <strong>+91 9801490686</strong></span>
+            </div>
+            <button type="button" id="whatsapp-join-btn" class="btn-emerald" onclick="revealWhatsappDetails()">
+              <i data-lucide="message-circle" class="icon-sm" aria-hidden="true"></i>
+              <span>Join WhatsApp Batch Group</span>
+            </button>
+          </div>
 
-<section class="section">
+          <div id="whatsapp-direct-box" class="whatsapp-direct-box" aria-live="polite">
+            <p class="checkout-dest-kicker">WhatsApp Community &amp; Batch Enrollment</p>
+            <p class="checkout-dest-note">
+              Message <strong>+91 9801490686</strong> on WhatsApp (or open <strong>wa.me/919801490686</strong> in your browser) with your selected course <strong id="whatsapp-box-course">Reiki Level 1 (Rs 999)</strong> and Razorpay receipt to join the upcoming live attunement batch.
+            </p>
+          </div>
+        </section>
+      </main>
 
-<div class="price-box">
+      <!-- RIGHT STICKY PAYMENT CARD / COURSE SELECTOR -->
+      <aside id="course-selector-card" class="sticky-payment-column" aria-label="Course Selector and Direct Razorpay Checkout">
+        <div class="payment-card">
+          <div class="payment-card-header">
+            <span class="kicker-label">Direct Attunement Enrollment</span>
+            <h2 class="payment-card-title">Select Your Reiki Course</h2>
+          </div>
 
-<h2 style="color:white;">
-Special Introductory Session
-</h2>
+          <div class="filter-pills" role="group" aria-label="Filter courses">
+            <button type="button" class="filter-pill is-active" onclick="filterCourseOptions('all', this)">All (8)</button>
+            <button type="button" class="filter-pill" onclick="filterCourseOptions('level', this)">Levels</button>
+            <button type="button" class="filter-pill" onclick="filterCourseOptions('combo', this)">Combos</button>
+          </div>
 
-<div class="price">₹999</div>
+          <div id="selector-options-list" class="selector-list" role="radiogroup" aria-label="Available Reiki Attunement Courses"></div>
 
-<p>
-60-Minute Distance Reiki Healing Session
-</p>
+          <div class="summary-well">
+            <div class="summary-row">
+              <span class="summary-label">Selected Fee</span>
+              <span id="summary-price" class="summary-amount">Rs 999</span>
+            </div>
+            <p id="summary-course-name" class="summary-course-title">Reiki Level 1 — Self-Healing Foundation</p>
+          </div>
 
-<br><br>
+          <button type="button" id="pay-now-btn" class="btn-primary pay-now-btn" onclick="handleProceedToPayment()">
+            <span>Proceed to Payment</span>
+            <i data-lucide="arrow-up-right" class="icon-sm" aria-hidden="true"></i>
+          </button>
 
-<a class="btn"
-href="YOUR_RAZORPAY_LINK"
-target="_blank">
-Pay & Book Now
-</a>
+          <div id="checkout-destination-box" class="checkout-destination-box" aria-live="polite">
+            <p class="checkout-dest-kicker">Direct Razorpay Checkout Destination</p>
+            <p id="checkout-dest-url" class="checkout-dest-url">https://rzp.io/rzp/Lmb9eHK9</p>
+            <p class="checkout-dest-note">
+              Open the Razorpay checkout URL above to complete payment. Razorpay collects your name and email securely—no pre-payment form required here. After paying, message <strong>+91 9801490686</strong> on WhatsApp.
+            </p>
+          </div>
 
-</div>
+          <p class="payment-trust-note">
+            <i data-lucide="shield-check" class="icon-sm" aria-hidden="true"></i>
+            <span>Direct Razorpay checkout · Details collected securely on Razorpay</span>
+          </p>
 
-</section>
+          <div class="batch-jump-box">
+            <a href="#whatsapp-community" class="batch-jump-link" onclick="highlightWhatsappSection()">
+              <i data-lucide="message-circle" class="icon-sm" aria-hidden="true"></i>
+              <span>After paying, join WhatsApp Batch (+91 9801490686) ↓</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
 
-<section class="footer">
+    <footer class="site-footer">
+      <span>Pushpa Sharma · Reiki Grandmaster · 30 Years of Attunement &amp; Healing Lineage</span>
+      <span>WhatsApp Community &amp; Batch Support: +91 9801490686</span>
+    </footer>
+  </div>
 
-<p>© 2026 Reiki Healing & Spiritual Wellness</p>
+  <script>
+    const COURSES = [
+      {
+        id: `level-1`,
+        name: `Reiki Level 1`,
+        subtitle: `Physical & Self-Healing Foundation`,
+        priceLabel: `Rs 999`,
+        category: `level`,
+        badge: `Foundation`,
+        url: `https://rzp.io/rzp/Lmb9eHK9`,
+        description: `Begin your Reiki journey with sacred Level 1 attunement, hand placements for self-healing, and daily grounding.`
+      },
+      {
+        id: `level-2`,
+        name: `Reiki Level 2`,
+        subtitle: `Mental, Emotional & Distance Healing`,
+        priceLabel: `Rs 1999`,
+        category: `level`,
+        badge: `Practitioner`,
+        url: `https://rzp.io/rzp/Fa3nEg6`,
+        description: `Receive traditional sacred symbols to heal emotional patterns and send Reiki across distance and time.`
+      },
+      {
+        id: `level-3a`,
+        name: `Reiki Level 3A`,
+        subtitle: `Master Practitioner & Spiritual Growth`,
+        priceLabel: `Rs 2999`,
+        category: `level`,
+        badge: `Master 3A`,
+        url: `https://rzp.io/rzp/xZ5AWmen`,
+        description: `Deepen your spiritual channel with the Master symbol, aura strengthening, and advanced healing meditation.`
+      },
+      {
+        id: `master-3b`,
+        name: `Master Teacher 3B`,
+        subtitle: `Teacher Certification & Attunement Mastery`,
+        priceLabel: `Rs 4999`,
+        category: `level`,
+        badge: `Teacher 3B`,
+        url: `https://rzp.io/rzp/j1khK6gd`,
+        description: `Learn how to pass sacred Reiki attunements to students and guide others along the healing path.`
+      },
+      {
+        id: `grandmaster-5-22`,
+        name: `Grandmaster Levels 5-22`,
+        subtitle: `Advanced Grandmaster Attunement Series`,
+        priceLabel: `Rs 14999`,
+        category: `level`,
+        badge: `Grandmaster`,
+        url: `https://rzp.io/rzp/4wGcXAr`,
+        description: `Expand into high-frequency Grandmaster Levels 5 through 22 under Pushpa Sharma’s 30-year lineage.`
+      },
+      {
+        id: `combo-1-2-3a`,
+        name: `Combo 1 + 2 + 3A`,
+        subtitle: `Complete Practitioner Path`,
+        priceLabel: `Rs 5499`,
+        category: `combo`,
+        badge: `Combo Path`,
+        url: `https://rzp.io/rzp/iEZqc3c3`,
+        description: `Bundle Levels 1, 2, and 3A together to progress seamlessly from self-healing to Master Practitioner.`
+      },
+      {
+        id: `master-path`,
+        name: `Master Path (1+2+3A+3B)`,
+        subtitle: `Foundation through Master Teacher`,
+        priceLabel: `Rs 9499`,
+        category: `combo`,
+        badge: `Master Bundle`,
+        url: `https://rzp.io/rzp/d9gB1WBc`,
+        description: `Everything from Level 1 through Master Teacher 3B so you can heal deeply and teach Reiki authentically.`
+      },
+      {
+        id: `full-grandmaster`,
+        name: `Full Grandmaster Path (1+2+3A+3B+ 5-22 Levels)`,
+        subtitle: `Complete 1 to 22 Grandmaster Journey`,
+        priceLabel: `Rs 29999`,
+        category: `combo`,
+        badge: `Full Lineage`,
+        url: `https://rzp.io/rzp/WOlnlpX`,
+        description: `The complete all-in-one attunement immersion covering Levels 1, 2, 3A, Master Teacher 3B, and Grandmaster 5–22.`
+      }
+    ];
 
-<p>
-WhatsApp Support Available
-</p>
+    const PRINCIPLES = [
+      {
+        kicker: `Just for Today · Principle I`,
+        quote: `“Just for today, I will let go of anger.”`,
+        text: `Anger clouds clarity and constricts energy flow. By pausing for three mindful breaths and placing a hand over the heart center, you soften reactive patterns and restore quiet equilibrium.`
+      },
+      {
+        kicker: `Just for Today · Principle II`,
+        quote: `“Just for today, I will let go of worry.”`,
+        text: `Worry pulls awareness away from the present healing moment. Reiki gently anchors the nervous system, calming anxious thoughts and trusting the unfolding of life.`
+      },
+      {
+        kicker: `Just for Today · Principle III`,
+        quote: `“Just for today, I will count my many blessings.”`,
+        text: `Gratitude opens the heart chakra and amplifies life-force receptivity. Honoring teachers, loved ones, and daily breath transforms ordinary moments into sanctuary.`
+      },
+      {
+        kicker: `Just for Today · Principle IV`,
+        quote: `“Just for today, I will do my work honestly.”`,
+        text: `Integrity in action and inner honesty align our mental and spiritual bodies. When daily effort is offered sincerely, healing becomes a natural way of living.`
+      },
+      {
+        kicker: `Just for Today · Principle V`,
+        quote: `“Just for today, I will be kind to every living thing.”`,
+        text: `Compassion toward yourself and every living being completes the Reiki circle. Kindness turns inner peace outward into family, community, and nature.`
+      }
+    ];
 
-</section>
+    let selectedCourseId = `level-1`;
 
-<a class="whatsapp"
-href="https://wa.me/9801490686">
-WhatsApp
-</a>
+    function renderCourses() {
+      const selectorList = document.getElementById(`selector-options-list`);
+      const cardsContainer = document.getElementById(`course-cards-container`);
+      if (!selectorList || !cardsContainer) return;
 
+      selectorList.innerHTML = COURSES.map(function(course) {
+        const isSelected = course.id === selectedCourseId;
+        return `
+          <button
+            type="button"
+            class="course-option ${isSelected ? `is-selected` : ``}"
+            data-course-id="${course.id}"
+            data-category="${course.category}"
+            role="radio"
+            aria-checked="${isSelected ? `true` : `false`}"
+            onclick="selectCourse('${course.id}', true)"
+          >
+            <span class="option-left">
+              <span class="option-radio" aria-hidden="true"><span class="option-radio-dot"></span></span>
+              <span>
+                <span class="option-name">${course.name}</span>
+                <span class="option-sub">${course.subtitle}</span>
+              </span>
+            </span>
+            <span class="option-price">${course.priceLabel}</span>
+          </button>
+        `;
+      }).join(``);
+
+      cardsContainer.innerHTML = COURSES.map(function(course) {
+        const isSelected = course.id === selectedCourseId;
+        const isCombo = course.category === `combo`;
+        return `
+          <article class="course-detail-card ${isSelected ? `is-selected` : ``}" data-card-id="${course.id}">
+            <div>
+              <div class="course-card-top">
+                <span class="course-tag ${isCombo ? `is-combo` : ``}">${course.badge}</span>
+                <span class="course-card-price">${course.priceLabel}</span>
+              </div>
+              <h3 class="course-card-title">${course.name}</h3>
+              <p class="course-card-desc">${course.description}</p>
+            </div>
+            <button
+              type="button"
+              class="course-select-trigger"
+              onclick="selectCourse('${course.id}', true)"
+            >
+              <span>${isSelected ? `Selected for Payment` : `Select ${course.priceLabel}`}</span>
+            </button>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function updateSelectedDisplay(shouldScrollToWhatsapp) {
+      const course = COURSES.find(function(c) { return c.id === selectedCourseId; }) || COURSES[0];
+
+      const summaryPrice = document.getElementById(`summary-price`);
+      const summaryName = document.getElementById(`summary-course-name`);
+      const checkoutDestUrl = document.getElementById(`checkout-dest-url`);
+      const waLabel = document.getElementById(`whatsapp-course-label`);
+      const waBoxCourse = document.getElementById(`whatsapp-box-course`);
+
+      if (summaryPrice) summaryPrice.textContent = course.priceLabel;
+      if (summaryName) summaryName.textContent = `${course.name} — ${course.subtitle}`;
+      if (checkoutDestUrl) checkoutDestUrl.textContent = course.url;
+      if (waLabel) waLabel.textContent = `${course.name} (${course.priceLabel})`;
+      if (waBoxCourse) waBoxCourse.textContent = `${course.name} (${course.priceLabel})`;
+
+      document.querySelectorAll(`.course-option`).forEach(function(el) {
+        const active = el.getAttribute(`data-course-id`) === course.id;
+        el.classList.toggle(`is-selected`, active);
+        el.setAttribute(`aria-checked`, active ? `true` : `false`);
+      });
+
+      document.querySelectorAll(`.course-detail-card`).forEach(function(card) {
+        const active = card.getAttribute(`data-card-id`) === course.id;
+        card.classList.toggle(`is-selected`, active);
+        const btnSpan = card.querySelector(`.course-select-trigger span`);
+        const cardCourse = COURSES.find(function(c) { return c.id === card.getAttribute(`data-card-id`); });
+        if (btnSpan && cardCourse) {
+          btnSpan.textContent = active ? `Selected for Payment` : `Select ${cardCourse.priceLabel}`;
+        }
+      });
+
+      if (shouldScrollToWhatsapp) {
+        if (window.innerWidth > 980) {
+          scrollToWhatsappCommunity();
+        } else {
+          const cardEl = document.getElementById(`course-selector-card`);
+          if (cardEl) cardEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+      }
+    }
+
+    function selectCourse(courseId, shouldScroll) {
+      selectedCourseId = courseId;
+      updateSelectedDisplay(Boolean(shouldScroll));
+    }
+
+    function filterCourseOptions(filterType, clickedBtn) {
+      document.querySelectorAll(`.filter-pill`).forEach(function(btn) {
+        btn.classList.remove(`is-active`);
+      });
+      if (clickedBtn) clickedBtn.classList.add(`is-active`);
+
+      document.querySelectorAll(`.course-option`).forEach(function(opt) {
+        const cat = opt.getAttribute(`data-category`);
+        const show = filterType === `all` || cat === filterType;
+        opt.classList.toggle(`is-hidden`, !show);
+      });
+    }
+
+    function scrollToWhatsappCommunity() {
+      const waSection = document.getElementById(`whatsapp-community`);
+      if (!waSection) return;
+      waSection.scrollIntoView({ behavior: `smooth`, block: `start` });
+      highlightWhatsappSection();
+    }
+
+    function highlightWhatsappSection() {
+      const waSection = document.getElementById(`whatsapp-community`);
+      if (!waSection) return;
+      waSection.classList.add(`is-highlighted`);
+      setTimeout(function() {
+        waSection.classList.remove(`is-highlighted`);
+      }, 1400);
+    }
+
+    function handleProceedToPayment() {
+      const destBox = document.getElementById(`checkout-destination-box`);
+      if (destBox) destBox.classList.add(`is-visible`);
+      scrollToWhatsappCommunity();
+    }
+
+    function revealWhatsappDetails() {
+      const waBox = document.getElementById(`whatsapp-direct-box`);
+      if (waBox) waBox.classList.add(`is-visible`);
+      highlightWhatsappSection();
+    }
+
+    function selectEnergyAspect(aspectKey, clickedBtn) {
+      document.querySelectorAll(`.energy-aspect-btn`).forEach(function(btn) {
+        btn.classList.remove(`is-active`);
+      });
+      if (clickedBtn) clickedBtn.classList.add(`is-active`);
+
+      const layers = [`universal`, `chakras`, `hands`, `symbols`];
+      layers.forEach(function(key) {
+        const layerEl = document.getElementById(`svg-layer-${key}`);
+        if (!layerEl) return;
+        const isMatch = key === aspectKey;
+        layerEl.classList.toggle(`is-highlighted`, isMatch);
+        layerEl.classList.toggle(`is-dimmed`, !isMatch);
+      });
+    }
+
+    function selectPrinciple(index, clickedBtn) {
+      const item = PRINCIPLES[index];
+      if (!item) return;
+
+      document.querySelectorAll(`.principle-arch`).forEach(function(btn) {
+        btn.classList.remove(`is-active`);
+      });
+      if (clickedBtn) clickedBtn.classList.add(`is-active`);
+
+      const kickerEl = document.getElementById(`principle-detail-kicker`);
+      const quoteEl = document.getElementById(`principle-detail-quote`);
+      const textEl = document.getElementById(`principle-detail-text`);
+
+      if (kickerEl) kickerEl.textContent = item.kicker;
+      if (quoteEl) quoteEl.textContent = item.quote;
+      if (textEl) textEl.textContent = item.text;
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderCourses();
+      updateSelectedDisplay(false);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
 </body>
 </html>
