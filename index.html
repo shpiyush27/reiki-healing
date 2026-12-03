@@ -136,7 +136,7 @@
         <h1>Sacred Reiki <em>Attunements</em> for Healing, Growth &amp; Inner Peace</h1>
         <p class="lead">Guided by Reiki Grandmasters Pushpa Sharma &amp; Sanjay Sharma with 30 years of Reiki experience. Explore a learning journey from Level 1 foundation to Master Teacher 3B and Grandmaster Levels 5–22.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#course-selector">Choose Your Attunement <i data-lucide="arrow-right"></i></a>
+          <a class="btn btn-primary" href="#payment-qr" data-payment-link>Choose Your Attunement <i data-lucide="arrow-right"></i></a>
           <a class="btn btn-light" href="#whatsapp"><i data-lucide="users"></i> WhatsApp Community</a>
         </div>
       </div>
@@ -385,13 +385,21 @@
     setQrImage(course.amount);
   }
 
-  function selectCourse(id, scrollToPayment = false) {
+  function scrollToPaymentQr() {
+    const paymentBox = document.getElementById('payment-box');
+    const qrImage = document.getElementById('payment-qr');
+    paymentBox.classList.add('visible');
+    // Scroll to the actual scanner image, not merely the payment card.
+    window.setTimeout(() => {
+      qrImage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 80);
+  }
+
+  function selectCourse(id, shouldScrollToQr = false) {
     if (!COURSES.some(c => c.id === id)) return;
     selectedCourseId = id;
     updateSelectedDisplay();
-    if (scrollToPayment && window.matchMedia('(max-width: 980px)').matches) {
-      document.getElementById('course-selector').scrollIntoView({behavior:'smooth',block:'start'});
-    }
+    if (shouldScrollToQr) scrollToPaymentQr();
   }
 
   function openWhatsAppProof() {
@@ -425,9 +433,15 @@
     const filter = event.target.closest('[data-filter]');
     const aspect = event.target.closest('.aspect-btn');
     const principle = event.target.closest('.principle-card');
+    const paymentLink = event.target.closest('a[data-payment-link], a[href*="payment"], a[href*="checkout"], a[href="#course-selector"], a[href="#payment-qr"]');
 
     if (courseOption) selectCourse(courseOption.dataset.courseId);
     if (courseCard) selectCourse(courseCard.dataset.selectCourse, true);
+    // Route payment/enrollment links from any section straight to the QR scanner.
+    if (paymentLink) {
+      event.preventDefault();
+      scrollToPaymentQr();
+    }
 
     if (filter) {
       document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b === filter));
@@ -455,10 +469,7 @@
     }
   });
 
-  document.getElementById('show-payment').addEventListener('click', () => {
-    document.getElementById('payment-box').classList.add('visible');
-    document.getElementById('payment-box').scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
+  document.getElementById('show-payment').addEventListener('click', scrollToPaymentQr);
   document.getElementById('wa-proof-button').addEventListener('click', openWhatsAppProof);
   document.getElementById('wa-proof-button-card').addEventListener('click', openWhatsAppProof);
 
